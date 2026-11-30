@@ -1,0 +1,128 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LDNet Image Dehazing</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <header>
+            <h1>LDNet Image Dehazing</h1>
+            <p>Deep Learning Based Single Image Dehazing</p>
+        </header>
+
+        <!-- Image Upload Section -->
+        <section class="upload-section">
+
+            <h2>Upload a Hazy Image</h2>
+
+            <form method="POST"
+                  action="/"
+                  enctype="multipart/form-data">
+
+                <input
+                    type="file"
+                    name="image"
+                    accept=".jpg,.jpeg,.png"
+                    required
+                >
+
+                <button type="submit">
+                    Dehaze Image
+                </button>
+
+            </form>
+
+            {% if error %}
+                <p class="error">{{ error }}</p>
+            {% endif %}
+
+        </section>
+
+
+        <!-- Results Section -->
+        {% if result %}
+
+        <section class="results-section">
+
+            <h2>RGB Dehazing Results</h2>
+
+            <div class="image-grid">
+
+                <div class="image-card">
+                    <h3>Original Hazy Image</h3>
+
+                    <img src="{{ result.original }}"
+                         alt="Original hazy image">
+
+                    <a href="{{ result.original }}"
+                       download>
+                        Download Image
+                    </a>
+                </div>
+
+                <div class="image-card">
+                    <h3>RGB Haze-Free Image</h3>
+
+                    <img src="{{ result.rgb_dehazed }}"
+                         alt="RGB dehazed image">
+
+                    <a href="{{ result.rgb_dehazed }}"
+                       download>
+                        Download Image
+                    </a>
+                </div>
+
+            </div>
+
+
+            <h2>Grayscale Dehazing Results</h2>
+
+            <div class="image-grid">
+
+                <div class="image-card">
+                    <h3>Grayscale Hazy Image</h3>
+
+                    <img src="{{ result.gray_hazy }}"
+                         alt="Grayscale hazy image">
+
+                    <a href="{{ result.gray_hazy }}"
+                       download>
+                        Download Image
+                    </a>
+                </div>
+
+                <div class="image-card">
+                    <h3>Grayscale Haze-Free Image</h3>
+
+                    <img src="{{ result.gray_dehazed }}"
+                         alt="Grayscale dehazed image">
+
+                    <a href="{{ result.gray_dehazed }}"
+                       download>
+                        Download Image
+                    </a>
+                </div>
+
+            </div>
+
+        </section>
+
+        {% endif %}
+
+        <footer>
+            <p>LDNet — Image Dehazing Project</p>
+        </footer>
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,39 @@
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# IDE settings
+.vscode/
+.idea/
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+
+# Generated inference images
+gray_dehazed.png
+gray_hazy.png
+original_rgb.png
+rgb_dehazed.png
+
+# Test scripts
+test_*.py
+
+# Generated web app images
+static/uploads/*
+static/results/*
+
+# Environment variables
+.env
+.env.*
+
+# Logs and OS files
+*.log
+.DS_Store
+Thumbs.db
+
