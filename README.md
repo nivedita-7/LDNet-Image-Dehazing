@@ -101,6 +101,3 @@ Upload a hazy image to obtain RGB and grayscale dehazed results.
 
 The trained model checkpoints are included in the `models/` directory.
 
-## Author
-
-MTech Student | Machine Learning and Deep Learning
